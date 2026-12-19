@@ -12,6 +12,9 @@ jobs:
 
       - uses: microsoft/setup-msbuild@v2
 
+      - name: Restore NuGet Packages
+        run: nuget restore Wand-Enhancer.sln
+
       - name: Build
         run: msbuild Wand-Enhancer.sln /p:Configuration=Release "/p:Platform=Any CPU"
 
